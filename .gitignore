@@ -15,3 +15,8 @@ configs/config.env
 .DS_Store
 Thumbs.db
 data/dataset*.txt
+naming_v2
+depsdev_check
+bin/
+*.save
+vulndb/
