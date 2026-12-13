@@ -4,7 +4,7 @@ Metadata-based detection and evaluation of software supply-chain risk patterns, 
 
 This repository contains the code and data for the Master's thesis
 **"Measuring Software Supply Chain Risk Patterns in the Go Ecosystem: A Metadata-Driven Quantitative Analysis of Open-Source Dependencies"**
-(MSc Information Security, Department of Computer and Systems Sciences, Stockholm University, Autumn 2026).
+(MSc Information Security, Department of Computer and Systems Sciences, Stockholm University, Spring 2026).
 
 - **Author:** Md Fatin Sirat
 - **Supervisor:** Nicolas Harrand
@@ -87,7 +87,7 @@ Advisory matching alone could not separate risk from popularity: within the same
       remediation/               Risk-signal evaluation: fixed vs unfixed advisories per group
     data/output/                 Results used in the thesis (see below)
     data/vulndb_dates/           First-added date of each advisory in golang/vulndb (see below)
-    vulndb/                      Go vulnerability database, pinned to the version used in the thesis
+    vulndb/                      (not committed) Go vulnerability database, cloned in step 3
     docker/, docker-compose.yml  Container build
 
 `internal/detectors/update_behavior.go` is a legacy detector that is not part of the thesis evaluation.
@@ -100,7 +100,7 @@ Advisory matching alone could not separate risk from popularity: within the same
 | `data/output/abandonment_rerun.csv`, `abandonment_gt_rerun.csv` | Abandonment findings (1,745) and their advisory matches |
 | `data/output/pseudoversion_rerun.csv`, `pseudoversion_gt_rerun.csv` | Pseudo-version-only findings (518) and their advisory matches |
 | `data/output/source_ambiguity_v2_candidates.csv` | Flagged source domains with probe results |
-| `data/output/vanity_sample_domains.txt`, `vanity_whois_sample.txt` | Random sample of unflagged vanity domains and their `whois` output |
+| `data/output/vanity_whois_sample.txt` | `whois` output for the random sample of unflagged vanity domains |
 | `data/output.bak.20260930/` | Naming candidates and enrichment, popular targets, `modules.csv`, abandonment sample and classification, full run log |
 | `data/vulndb_dates/osv_added.csv` | Date each advisory was first added to golang/vulndb |
 
@@ -108,7 +108,7 @@ The raw index dumps (`data/dataset*.txt`) are not committed because of their siz
 
 ### Data versions
 
-The risk-signal tests use the Go vulnerability database at commit `a2082f757c2551694285855180b2d17666d7bcd6` (2 November 2026), pinned in `vulndb/`. A different vulndb version gives slightly different counts.
+The risk-signal tests use the Go vulnerability database at commit `a2082f757c2551694285855180b2d17666d7bcd6` (2 November 2026); step 3 below shows how to check out this exact version. A different vulndb version gives slightly different counts.
 
 ## Reproducing the analysis
 
@@ -135,7 +135,7 @@ Requirements: Go 1.22+, Git, Python 3, network access to `index.golang.org` and 
 
     git clone https://github.com/golang/vulndb.git
     git -C vulndb checkout a2082f757c2551694285855180b2d17666d7bcd6
-    go run ./scripts/verify_ground_truth -patterns data/output/risk_patterns.csv -osv-dir vulndb/data/osv
+    go run ./scripts/verify_ground_truth -patterns data/output.bak.20260930/risk_patterns.csv -osv-dir vulndb/data/osv
 
 **4. Risk-signal evaluation.** The `published` field in the vulndb repository is a placeholder, so each advisory is dated by the commit that first added it. `data/vulndb_dates/osv_added.csv` is already included; to regenerate it:
 
